@@ -1,0 +1,16 @@
+.theos/
+packages/
+.DS_Store
+local.mk
+tests/build/
+
+# 不公开：设计记录、开发用的探测工具（只留本地）
+HANDOFF.md
+xrlens-spec.md
+docs/plan.md
+docs/research.md
+docs/research/
+docs/icon-drafts/
+Tweak/Probe.x
+Tweak/XRLResearch.m
+docs/screenshots/lock.png

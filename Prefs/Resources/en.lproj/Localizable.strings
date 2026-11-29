@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%.1f 秒</key>
+	<string>%.1f s</string>
+	<key>%@ · %.0f 秒</key>
+	<string>%@ · %.0f s</string>
+	<key>%@ · %@ 条</key>
+	<string>%@ · %@</string>
+	<key>%lu 个</key>
+	<string>%lu</string>
+	<key>%lu 个应用有未读通知，轮流显示</key>
+	<string>%lu apps unread, shown in turn</string>
+	<key>1 个应用有未读通知</key>
+	<string>1 app unread</string>
+	<key>1 分</key>
+	<string>1 Min</string>
+	<key>5 分</key>
+	<string>5 Min</string>
+	<key>8 秒</key>
+	<string>8 Sec</string>
+	<key>xrlens 已关闭</key>
+	<string>xrlens is off</string>
+	<key>xrlens 的所有设置都会恢复默认。确定吗？</key>
+	<string>All xrlens settings will go back to their defaults. Continue?</string>
+	<key>一直</key>
+	<string>Always</string>
+	<key>专注模式下暂停</key>
+	<string>Stay Off During Focus</string>
+	<key>专注模式已开启，结束后恢复</key>
+	<string>A Focus is on; the light comes back when it ends</string>
+	<key>中文</key>
+	<string>中文</string>
+	<key>亮度</key>
+	<string>Brightness</string>
+	<key>亮灯时机</key>
+	<string>When to Light</string>
+	<key>仅在没有未读通知时显示。</key>
+	<string>Only when nothing is unread.</string>
+	<key>仅限所选应用</key>
+	<string>Only Selected Apps</string>
+	<key>低电量</key>
+	<string>Low Battery</string>
+	<key>低电量提示</key>
+	<string>Light When Battery Is Low</string>
+	<key>作者</key>
+	<string>Author</string>
+	<key>信息</key>
+	<string>Messages</string>
+	<key>允许所有颜色</key>
+	<string>Allow All Colors</string>
+	<key>充满</key>
+	<string>Fully Charged</string>
+	<key>充电</key>
+	<string>Charging</string>
+	<key>充电中</key>
+	<string>Charging</string>
+	<key>充电提示</key>
+	<string>Light While Charging</string>
+	<key>全部标为已读</key>
+	<string>Turn Off Light</string>
+	<key>关于</key>
+	<string>About</string>
+	<key>其他</key>
+	<string>Other</string>
+	<key>其他应用</key>
+	<string>Other Apps</string>
+	<key>分类</key>
+	<string>Categories</string>
+	<key>分类名称</key>
+	<string>Category Name</string>
+	<key>删除</key>
+	<string>Delete</string>
+	<key>反馈</key>
+	<string>Feedback</string>
+	<key>反馈问题</key>
+	<string>Report an Issue</string>
+	<key>取消</key>
+	<string>Cancel</string>
+	<key>只在 iOS 17.3.1 上测试过。打开本页会到 GitHub 查一次新版本。</key>
+	<string>Only tested on iOS 17.3.1. Opening this page checks GitHub once for a new version.</string>
+	<key>名称</key>
+	<string>Name</string>
+	<key>启用</key>
+	<string>On</string>
+	<key>呼吸</key>
+	<string>Breathe</string>
+	<key>复制问题信息</key>
+	<string>Copy Debug Info</string>
+	<key>夜间</key>
+	<string>Night</string>
+	<key>夜间与熄屏</key>
+	<string>Night &amp; Screen Off</string>
+	<key>大小</key>
+	<string>Size</string>
+	<key>好</key>
+	<string>OK</string>
+	<key>娱乐</key>
+	<string>Entertainment</string>
+	<key>它和系统摄像头 / 麦克风指示灯的颜色太像，容易混淆。换一个颜色吧。</key>
+	<string>It's too close to the system camera / microphone indicator colors and could be mistaken for them. Please pick another color.</string>
+	<key>定时关闭</key>
+	<string>Scheduled Off</string>
+	<key>定时关闭中，%@ 恢复</key>
+	<string>Scheduled off until %@</string>
+	<key>屏幕关闭后，提示灯会先呼吸一段时间，再转为常亮以节省电量。选择「一直」时，耗电量约为「8 秒」的 1.5 倍。</key>
+	<string>When the screen is off, the light breathes for a while, then stays steady to save battery. Always uses about 1.5 times the battery of 8 Sec.</string>
+	<key>屏幕已关闭</key>
+	<string>The screen is off</string>
+	<key>工作</key>
+	<string>Work</string>
+	<key>已充满</key>
+	<string>Full</string>
+	<key>已复制</key>
+	<string>Copied</string>
+	<key>常亮</key>
+	<string>Steady</string>
+	<key>应用</key>
+	<string>Apps</string>
+	<key>应用范围</key>
+	<string>Scope</string>
+	<key>开启「允许所有颜色」后可以选择绿色、橙色和黄色。这些颜色和系统的摄像头、麦克风指示灯相近，可能会混淆。</key>
+	<string>With Allow All Colors on, you can pick greens, oranges and yellows. They're close to the system camera and microphone indicators and may be mistaken for them.</string>
+	<key>开始</key>
+	<string>From</string>
+	<key>恢复图标颜色</key>
+	<string>Use Icon Color</string>
+	<key>打开应用即视为已读</key>
+	<string>Turn Off When App Opens</string>
+	<key>按分类</key>
+	<string>By Category</string>
+	<key>按应用</key>
+	<string>By App</string>
+	<key>推荐</key>
+	<string>Recommended</string>
+	<key>提示颜色</key>
+	<string>Light Color</string>
+	<key>摄像头或麦克风使用中、灵动岛显示计时器或音乐时，提示灯会暂时隐藏。通知超过 30 分钟未查看，亮度减半。</key>
+	<string>The light steps aside while the camera or microphone is on, or while the Dynamic Island shows a timer or music. After 30 minutes unviewed, it dims by half.</string>
+	<key>摄像头或麦克风正在使用，系统指示灯优先</key>
+	<string>The camera or microphone is in use, so the system indicator comes first</string>
+	<key>收到过通知的应用</key>
+	<string>Apps With Notifications</string>
+	<key>收到过通知的应用会显示在这里。</key>
+	<string>Apps that have sent notifications will appear here.</string>
+	<key>新分类</key>
+	<string>New Category</string>
+	<key>暂时不显示</key>
+	<string>Not shown right now</string>
+	<key>暂时隐藏</key>
+	<string>Stepping aside</string>
+	<key>有新版 %@</key>
+	<string>Update: %@</string>
+	<key>未亮灯</key>
+	<string>Light is off</string>
+	<key>未命名</key>
+	<string>Untitled</string>
+	<key>未开启「全天候显示」时，屏幕关闭后仅显示灵动岛内的提示灯。</key>
+	<string>When Always On Display is off, only the light in the Dynamic Island stays visible after the screen turns off.</string>
+	<key>样式</key>
+	<string>Style</string>
+	<key>模式</key>
+	<string>Mode</string>
+	<key>正在亮灯</key>
+	<string>Light is on</string>
+	<key>正在读取状态…</key>
+	<string>Checking status…</string>
+	<key>没有未读通知</key>
+	<string>No unread notifications</string>
+	<key>测试</key>
+	<string>Try It</string>
+	<key>添加</key>
+	<string>Add</string>
+	<key>添加分类</key>
+	<string>Add Category</string>
+	<key>添加应用</key>
+	<string>Add Apps</string>
+	<key>灵动岛正在显示其他内容</key>
+	<string>The Dynamic Island is showing something else; the light comes back after</string>
+	<key>熄屏 · 测试版</key>
+	<string>Screen Off · Beta</string>
+	<key>熄屏呼吸</key>
+	<string>Breathing When Off</string>
+	<key>熄屏显示</key>
+	<string>Stay Lit When Screen Is Off</string>
+	<key>版本</key>
+	<string>Version</string>
+	<key>电量低于</key>
+	<string>Below</string>
+	<key>社交</key>
+	<string>Social</string>
+	<key>移出</key>
+	<string>Remove</string>
+	<key>结束</key>
+	<string>To</string>
+	<key>自动</key>
+	<string>Auto</string>
+	<key>自定义</key>
+	<string>Custom</string>
+	<key>语言</key>
+	<string>Language</string>
+	<key>购物</key>
+	<string>Shopping</string>
+	<key>越狱环境</key>
+	<string>Jailbreak</string>
+	<key>跟随系统</key>
+	<string>System</string>
+	<key>这个颜色不能用</key>
+	<string>Color Not Allowed</string>
+	<key>适用系统</key>
+	<string>Supported iOS</string>
+	<key>选择应用</key>
+	<string>Choose Apps</string>
+	<key>选择颜色</key>
+	<string>Choose Color</string>
+	<key>通知</key>
+	<string>Notifications</string>
+	<key>速度</key>
+	<string>Speed</string>
+	<key>邮件</key>
+	<string>Mail</string>
+	<key>重置</key>
+	<string>Reset</string>
+	<key>重置所有设置</key>
+	<string>Reset All Settings</string>
+	<key>闪烁</key>
+	<string>Blink</string>
+	<key>预览中</key>
+	<string>Previewing</string>
+	<key>颜色</key>
+	<string>Colors</string>
+	<key>颜色来源</key>
+	<string>Color Source</string>
+</dict>
+</plist>
