@@ -7,3 +7,6 @@ Maintainer: xyrith
 Author: xyrith
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Depiction: https://oryanfang.github.io/repo/depictions/com.xyrith.xrlens/
+SileoDepiction: https://oryanfang.github.io/repo/depictions/com.xyrith.xrlens/depiction.json
+Icon: https://oryanfang.github.io/repo/depictions/com.xyrith.xrlens/icon.png
