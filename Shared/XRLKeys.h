@@ -55,6 +55,8 @@ static NSString *const kXRLLowBatteryColor  = @"lowBatteryColor"; // "#RRGGBB"�
 static NSString *const kXRLLowBatteryLevel  = @"lowBatteryLevel"; // 0.05–0.5，默认 0.2
 
 // Beta
+static NSString *const kXRLAODLowPower      = @"betaAODLowPower"; // BOOL：低电量模式下也强制熄屏显示（默认 NO = 跟随系统不亮）
+static NSString *const kXRLAODRestLamp      = @"betaAODRestLamp"; // BOOL：熄屏呼吸到时间后常亮（默认 NO = 熄灭，强制的熄屏显示会让屏幕断电）
 static NSString *const kXRLAODBreathe       = @"betaAODBreathe";  // 秒：熄屏后呼吸多久。0 = 约 8 秒后定格（默认），60 / 300，-1 = 一直（很费电）
 static NSString *const kXRLDarkLamp         = @"betaDarkLamp";    // BOOL，默认关：没开全天候显示时，有未读就临时进入「只有灯」的全天候显示
 

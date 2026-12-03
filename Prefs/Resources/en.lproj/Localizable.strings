@@ -44,6 +44,10 @@
 	<string>Low Battery</string>
 	<key>低电量提示</key>
 	<string>Light When Battery Is Low</string>
+	<key>低电量模式下也显示</key>
+	<string>Show in Low Power Mode</string>
+	<key>低电量模式下系统会关闭熄屏显示。打开后照常显示，耗电量会增加。</key>
+	<string>Low Power Mode turns off the screen-off display. When on, it shows anyway and uses more battery.</string>
 	<key>作者</key>
 	<string>Author</string>
 	<key>信息</key>
@@ -86,6 +90,8 @@
 	<string>On</string>
 	<key>呼吸</key>
 	<string>Breathe</string>
+	<key>呼吸结束后常亮</key>
+	<string>Stay On After Breathing</string>
 	<key>复制问题信息</key>
 	<string>Copy Debug Info</string>
 	<key>夜间</key>
@@ -104,8 +110,8 @@
 	<string>Scheduled Off</string>
 	<key>定时关闭中，%@ 恢复</key>
 	<string>Scheduled off until %@</string>
-	<key>屏幕关闭后，提示灯会先呼吸一段时间，再转为常亮以节省电量。选择「一直」时，耗电量约为「8 秒」的 1.5 倍。</key>
-	<string>When the screen is off, the light breathes for a while, then stays steady to save battery. Always uses about 1.5 times the battery of 8 Sec.</string>
+	<key>屏幕关闭后，提示灯会先呼吸一段时间。选择「一直」时，耗电量明显增加。</key>
+	<string>When the screen is off, the light breathes for a while. Always uses noticeably more battery.</string>
 	<key>屏幕已关闭</key>
 	<string>The screen is off</string>
 	<key>工作</key>
@@ -126,6 +132,8 @@
 	<string>From</string>
 	<key>恢复图标颜色</key>
 	<string>Use Icon Color</string>
+	<key>打开后，呼吸结束时提示灯保持常亮；关闭时提示灯熄灭，更省电。</key>
+	<string>When on, the light stays steady after breathing ends. When off, it turns off to save more battery.</string>
 	<key>打开应用即视为已读</key>
 	<string>Turn Off When App Opens</string>
 	<key>按分类</key>

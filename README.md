@@ -34,7 +34,7 @@ Objective‑C / Logos, built with Theos, for **roothide** jailbreaks. Made for i
 
 **Night and screen off**
 - Scheduled off hours.
-- Screen-off light (beta): with Always On Display turned off, keeps only the light visible after the screen turns off while something is unread, with the time and wallpaper hidden. With the default 8-second setting, the light breathes for a few seconds and then stays steady to save power. "Always" keeps it breathing and uses about 1.5× the battery of 8 seconds.
+- Screen-off light (beta): with Always On Display turned off, keeps only the light visible after the screen turns off while something is unread, with the time and wallpaper hidden. The light breathes for a while (8 seconds, 1 minute, 5 minutes or always); "Always" uses noticeably more battery. Optionally keep the light steady after breathing ends (off by default, which saves more battery), and show it in Low Power Mode too (off by default, following the system).
 
 **About page**
 - Language, check GitHub for a new version, report an issue, copy debug info (versions, device model and changed settings, without app names), reset all settings.

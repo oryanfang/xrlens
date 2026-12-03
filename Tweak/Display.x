@@ -11,6 +11,7 @@
 %group XRLDisplay
 %hook SBBacklightController
 - (void)_notifyObserversWillTransitionToBacklightState:(long long)state source:(long long)source {
+    XRLDebugLog(@"backlight will state=%lld source=%lld", state, source);
     [NSNotificationCenter.defaultCenter postNotificationName:XRLBacklightWillChange object:nil userInfo:@{@"state": @(state)}];
     %orig;
 }

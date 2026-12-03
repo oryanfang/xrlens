@@ -1,6 +1,6 @@
 Package: com.xyrith.xrlens
 Name: xrlens
-Version: 0.1.0
+Version: 0.2.1
 Architecture: iphoneos-arm64e
 Description: A notification light inside the Dynamic Island. Only tested on iOS 17.3.1; requires a roothide jailbreak.
 Maintainer: xyrith

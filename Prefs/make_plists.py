@@ -142,9 +142,13 @@ PAGES["Night"] = ("夜间与熄屏", [
     time_cell("结束", "quietEnd", 420),
     group("熄屏 · 测试版", "未开启「全天候显示」时，屏幕关闭后仅显示灵动岛内的提示灯。"),
     switch("熄屏显示", "betaDarkLamp"),
-    group(None, "屏幕关闭后，提示灯会先呼吸一段时间，再转为常亮以节省电量。选择「一直」时，耗电量约为「8 秒」的 1.5 倍。"),
+    group(None, "低电量模式下系统会关闭熄屏显示。打开后照常显示，耗电量会增加。"),
+    switch("低电量模式下也显示", "betaAODLowPower"),
+    group(None, "屏幕关闭后，提示灯会先呼吸一段时间。选择「一直」时，耗电量明显增加。"),
     value("熄屏呼吸", "", get="xrlBreatheText:", xrlModeLabel=True),
     segment("熄屏呼吸", "betaAODBreathe", [0, 60, 300, -1], ["8 秒", "1 分", "5 分", "一直"], 0),
+    group(None, "打开后，呼吸结束时提示灯保持常亮；关闭时提示灯熄灭，更省电。"),
+    switch("呼吸结束后常亮", "betaAODRestLamp"),
 ])
 PAGES["About"] = ("关于", [
     group(None, "只在 iOS 17.3.1 上测试过。打开本页会到 GitHub 查一次新版本。"),
@@ -185,7 +189,7 @@ EN = {
     "自定义": "Custom", "自动": "Auto", "收到过通知的应用": "Apps With Notifications", "其他应用": "Other Apps",
     "恢复图标颜色": "Use Icon Color",
     "按应用": "By App",    "只在 iOS 17.3.1 上测试过。打开本页会到 GitHub 查一次新版本。": "Only tested on iOS 17.3.1. Opening this page checks GitHub once for a new version.",
-    "夜间": "Night", "未开启「全天候显示」时，屏幕关闭后仅显示灵动岛内的提示灯。": "When Always On Display is off, only the light in the Dynamic Island stays visible after the screen turns off.", "屏幕关闭后，提示灯会先呼吸一段时间，再转为常亮以节省电量。选择「一直」时，耗电量约为「8 秒」的 1.5 倍。": "When the screen is off, the light breathes for a while, then stays steady to save battery. Always uses about 1.5 times the battery of 8 Sec.", "熄屏呼吸": "Breathing When Off", "熄屏 · 测试版": "Screen Off · Beta",
+    "夜间": "Night", "未开启「全天候显示」时，屏幕关闭后仅显示灵动岛内的提示灯。": "When Always On Display is off, only the light in the Dynamic Island stays visible after the screen turns off.", "低电量模式下系统会关闭熄屏显示。打开后照常显示，耗电量会增加。": "Low Power Mode turns off the screen-off display. When on, it shows anyway and uses more battery.", "低电量模式下也显示": "Show in Low Power Mode", "屏幕关闭后，提示灯会先呼吸一段时间。选择「一直」时，耗电量明显增加。": "When the screen is off, the light breathes for a while. Always uses noticeably more battery.", "打开后，呼吸结束时提示灯保持常亮；关闭时提示灯熄灭，更省电。": "When on, the light stays steady after breathing ends. When off, it turns off to save more battery.", "呼吸结束后常亮": "Stay On After Breathing", "熄屏呼吸": "Breathing When Off", "熄屏 · 测试版": "Screen Off · Beta",
     "通知": "Notifications", "应用范围": "Scope",    "亮灯时机": "When to Light","夜间与熄屏": "Night & Screen Off",    "测试": "Test", "全部标为已读": "Turn Off Light", "测试": "Try It", "xrlens 已关闭": "xrlens is off",
     "没有未读通知": "No unread notifications", "定时关闭中，%@ 恢复": "Scheduled off until %@",
     "专注模式已开启，结束后恢复": "A Focus is on; the light comes back when it ends",

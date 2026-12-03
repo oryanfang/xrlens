@@ -34,6 +34,9 @@ extern NSString *const XRLBacklightWillChange;
 
 // 熄屏显示（AlwaysOn.x）：强制全天候显示是否生效、此刻是否在全天候显示里。变化时发 XRLDarkLampStateChanged
 @property (nonatomic, readonly) BOOL darkLampWanted;
+// 熄屏呼吸不是「8 秒」：实时渲染断言不自动失效（AlwaysOn.x），由这里到时间 / 亮屏时放掉
+@property (nonatomic, readonly) BOOL liveRenderingUnlimited;
+
 @property (nonatomic, readonly) BOOL inAlwaysOn;
 @property (nonatomic, readonly) BOOL screenOnForAlwaysOn;   // 屏幕亮着
 - (void)setUserAlwaysOnEnabled:(BOOL)enabled;     // AlwaysOn.x：用户自己有没有开全天候显示

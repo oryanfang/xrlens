@@ -7,7 +7,8 @@
 
 // AOD 下给灯所在的场景申请 SBFAlwaysOnLiveRenderingAssertion（实时渲染），让呼吸动画在 AOD 下继续跑；
 // 拿不到断言就退回「常亮 + 最新颜色」。系统 10 秒后收回断言（实测），在那之前先切到常亮，让定格的那一帧是亮的。
-// 每隔一段时间再呼吸一阵做不到：AOD 下处理器睡眠，dispatch 计时器不走。想多呼吸只能在断言还有效时接力
+// 每隔一段时间再呼吸一阵做不到：AOD 下处理器睡眠，dispatch 计时器不走（接力续期会被拖到十几秒后，真机日志）。
+// 所以熄屏呼吸不是「8 秒」时不接力，而是让这张断言一直有效（AlwaysOn.x 去掉两道 10 秒限制 + 拦下智能小憩），到时间再放掉
 // （处理器一直醒着，费电：实测「一直」约为 8 秒档的 1.5 倍），见 -xrl_aodTick:
 #define XRL_AOD_BREATHE  8.0
 
@@ -46,6 +47,7 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
     BOOL _readSavePending;
     NSMutableArray *_liveAssertions;   // AOD 实时渲染断言
     BOOL _aodResting;
+    BOOL _aodRestOff;   // 呼吸到时间、用户选了不常亮：这次熄屏改成真正断电，亮屏时清掉
     BOOL _darkLampWanted;
     BOOL _plugged, _batteryFull, _focusActive;
     BOOL _quietActive;
@@ -75,6 +77,12 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
         _model = [XRLUnreadModel new];
         [_model restoreRead:[NSDictionary dictionaryWithContentsOfFile:XRL_READ_FILE]];
         _ioQueue = dispatch_queue_create("com.xyrith.xrlens.io", DISPATCH_QUEUE_SERIAL);
+        // 低电量模式下系统会禁用全天候显示，熄屏显示跟随系统不亮；切换时重新判断
+        [NSNotificationCenter.defaultCenter addObserverForName:NSProcessInfoPowerStateDidChangeNotification object:nil
+                                                         queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) {
+            XRLDebugLog(@"signal lowPowerMode=%d", NSProcessInfo.processInfo.lowPowerModeEnabled);
+            [[XRLLampController shared] update];
+        }];
     }
     return self;
 }
@@ -94,6 +102,7 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
     BOOL enteringAOD = aod && !_alwaysOn;
     _screenOn = on;
     _alwaysOn = aod;
+    if (on) _aodRestOff = NO;
     XRLDebugLog(@"signal screenOn=%d alwaysOn=%d", on, aod);
     XRLBatteryLog(on ? @"screen-on" : (aod ? @"screen-off-aod" : @"screen-off"));
     [NSNotificationCenter.defaultCenter postNotificationName:XRLDarkLampStateChanged object:self];
@@ -327,6 +336,7 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
 #pragma mark - 熄屏显示（测试版）
 
 - (BOOL)darkLampWanted { return _darkLampWanted; }
+- (BOOL)liveRenderingUnlimited { return [[XRLPrefs shared] integerForKey:kXRLAODBreathe fallback:0] != 0; }
 
 #if XRL_DEBUG
 - (NSString *)batteryLogState {
@@ -352,11 +362,34 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
 
 - (void)xrl_updateDarkLamp:(BOOL)hasUnread {
     XRLPrefs *prefs = [XRLPrefs shared];
-    BOOL want = prefs.enabled && [prefs boolForKey:kXRLDarkLamp fallback:NO] && hasUnread && !_userAlwaysOn;
+    BOOL want = prefs.enabled && [prefs boolForKey:kXRLDarkLamp fallback:NO] && hasUnread && !_userAlwaysOn
+             && (!NSProcessInfo.processInfo.lowPowerModeEnabled || [prefs boolForKey:kXRLAODLowPower fallback:NO]) && !_aodRestOff;
     if (want == _darkLampWanted) return;
     _darkLampWanted = want;
     XRLDebugLog(@"dark lamp %@", want ? @"on" : @"off");
     [NSNotificationCenter.defaultCenter postNotificationName:XRLDarkLampStateChanged object:self];
+    // 熄屏显示中撤掉强制（呼吸结束 / 未读清空 / 开了低电量）：真机上系统当场自己断电（3→4），
+    // 但不走 _notifyObserversDidTransition…，我们的状态会停在 AOD。等系统处理完读一次背光，是 4 就自己同步
+    if (!want && _alwaysOn && !_screenOn) {
+        BOOL forceOff = _aodRestOff;
+        for (NSNumber *d in @[@0, @0.5]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(d.doubleValue * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                [self xrl_syncBacklightOff:forceOff && d.doubleValue == 0];
+            });
+        }
+    }
+}
+
+- (void)xrl_syncBacklightOff:(BOOL)forceOff {
+    if (!_alwaysOn || _screenOn || _darkLampWanted) return;   // 已同步 / 已亮屏 / 又要强制了
+    id bl = XRLSafeCall(XRLClass("SBBacklightController"), @"sharedInstance");
+    SEL sel = NSSelectorFromString(@"setBacklightState:source:animated:completion:");
+    // 呼吸结束不常亮：补一次断电（系统已自己断了就什么也不做），不留灵动岛描边和锁
+    if (forceOff && [bl respondsToSelector:sel]) ((void (*)(id, SEL, long long, long long, BOOL, id))objc_msgSend)(bl, sel, 4, 8, YES, nil);
+    if (![bl respondsToSelector:@selector(backlightState)]) return;
+    long long state = [[(NSObject *)bl valueForKey:@"backlightState"] longLongValue];
+    XRLDebugLog(@"dark lamp off while AOD: backlightState=%lld%@", state, forceOff ? @" (forced off)" : @"");
+    if (state == 4) [self setScreenOn:NO alwaysOn:NO];
 }
 
 #pragma mark - 防烧屏
@@ -493,7 +526,9 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
         double elapsed = -start.timeIntervalSinceNow;
         BOOL more = limit < 0 || (limit > 0 && elapsed + XRL_AOD_BREATHE <= limit);
         if (more && self->_alwaysOn && self->_liveAssertions.count) {
-            [self xrl_renewLiveRendering];
+            BOOL valid = NO;
+            for (id a in self->_liveAssertions) valid = valid || XRLSafeBool(a, @"isValid", NO);
+            if (!valid) [self xrl_renewLiveRendering];   // 断言不自动失效时一张用到底；被系统收回了才重新申请
             [self xrl_aodTick:gen start:start limit:limit];
             return;
         }
@@ -594,6 +629,16 @@ NSString *const XRLBacklightWillChange = @"XRLBacklightWillChange";
     if ([self xrl_statusWatched]) [self xrl_reportStatus:[self xrl_statusWithInput:in output:out]];
     if (!out.visible) {
         [self xrl_hide:!in.enabled];
+        return;
+    }
+    // 熄屏呼吸到时间了，用户选了不常亮：直接熄灯（屏幕保持全黑）
+    if (in.display == XRLDisplayAOD && _aodResting && ![prefs boolForKey:kXRLAODRestLamp fallback:NO]) {
+        [self xrl_hide:NO];
+        // 是我们强制打开的全天候显示：直接让屏幕断电（不留灵动岛描边和锁图标）。用户自己开的全天候显示不动
+        if (_darkLampWanted && !_aodRestOff) {
+            _aodRestOff = YES;
+            [self xrl_updateDarkLamp:in.hasUnread];   // 撤掉强制：断电和状态同步在里面做
+        }
         return;
     }
 
