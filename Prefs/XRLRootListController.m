@@ -17,6 +17,8 @@ NSInteger gXRLPrefsLanguage = -1;
 
 // 公开仓库：反馈（Issues）和检查更新（Releases）
 static NSString *const kXRLRepo = @"oryanfang/xrlens";
+// 经软件源里的跳转页打开，换邀请链接时只改那一页，不用发新版
+static NSString *const kXRLDiscordURL = @"https://oryanfang.github.io/repo/discord/";
 
 @interface PSListController (XRLPrivate)
 - (id)readPreferenceValue:(PSSpecifier *)specifier;
@@ -416,6 +418,10 @@ static UIImage *XRLSettingsIcon(NSString *symbol) {
     _newVersion = [latest hasPrefix:@"v"] || [latest hasPrefix:@"V"] ? [latest substringFromIndex:1] : latest;
     _updateURL = page;
     [self reloadSpecifier:spec animated:YES];
+}
+
+- (void)xrlOpenDiscord {
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:kXRLDiscordURL] options:@{} completionHandler:nil];
 }
 
 - (void)xrlOpenIssues {

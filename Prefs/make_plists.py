@@ -160,6 +160,7 @@ PAGES["About"] = ("关于", [
     choice("语言", "prefsLanguage", [0, 1, 2], ["跟随系统", "中文", "English"], 0),
     group("反馈"),
     button("反馈问题", "xrlOpenIssues"),
+    button("Discord", "xrlOpenDiscord"),
     button("复制问题信息", "xrlCopyInfo"),
     group(),
     button("重置所有设置", "xrlResetAll"),
